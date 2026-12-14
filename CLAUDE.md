@@ -30,10 +30,7 @@ Diese Richtlinien gelten für alle Projekte, insbesondere für öffentliche Port
 
 ### Security-Standard: kanonische Quelle
 
-Der vollständige, verbindliche Security-Standard lebt in diesem Repo unter `standards/security.md`, nicht als separate Liste hier dupliziert, um Drift zwischen zwei Kopien zu vermeiden:
-
-- `standards/security.md`, 12 Abschnitte: STRIDE-Threat-Modeling, Zero Trust Principles, Secure Defaults, Identity & Access (Entra ID, MFA, RBAC/ABAC, Managed Identity), Secrets Management, Persönliche & Drittanbieter-Informationen (oberste Priorität, seit 2026-07-11), Input Validation & Sanitization, Encryption, Secure Error Handling, Dependency Governance & SBOM (CycloneDX), Audit Logging, Release Gate
-- `templates/security-checklist.md`, die abzuhakende Checkliste pro Release, inklusive Sign-off (Reviewer, Datum, Version)
+Verbindlich ist `standards/security.md`, die Checkliste pro Release ist `templates/security-checklist.md`. Hier bewusst nicht dupliziert, um Drift zu vermeiden.
 
 Vor jedem Release: `templates/security-checklist.md` kopieren und abarbeiten, nicht aus dem Gedächtnis rekonstruieren.
 
@@ -73,25 +70,9 @@ Schritt-für-Schritt-Ablauf, Versionierungsdisziplin (jede gemergte Änderung wi
 
 ## 5. CODE QUALITY & ARCHITECTURE
 
-### DRY, KISS, YAGNI
-- **DRY (Don't Repeat Yourself):** 3x Copy = abstrahieren, 2x = consider, 1x = ok
-- **KISS (Keep It Simple, Stupid):** Simplicity > Cleverness
-- **YAGNI (You Aren't Gonna Need It):** Keine Features für hypothetische Zukunft
-
-### Naming Conventions
-- **Functions:** Verb + Noun (`getUserById`, `validateEmail`, `processPayment`)
-- **Variables:** Clear Intent (nicht `x`, `temp`, `data`)
-- **Constants:** UPPER_SNAKE_CASE (`MAX_RETRIES`, `DB_TIMEOUT`)
-- **Classes:** PascalCase (`UserService`, `AuthController`)
-
 ### Function/Method Size
 - **Richtwert ~20 Zeilen** pro Funktion (ideal <10); länger ist erlaubt, wenn Aufteilen die Logik zerreissen würde
 - Klassen oder Module über ~300 Zeilen aufteilen
-
-### Comments
-- **Nur WHY, nicht WHAT**: `x++` ist klar, aber warum es hier wichtig ist, erklären
-- Keine Self-Evident Comments (`// increment x`)
-- Inline-Docs für Tricky Logic
 
 ---
 
@@ -166,6 +147,6 @@ Bevor du ein Tool auf GitHub publishest: vollständige Checkliste (Core Features
 
 ---
 
-**Version:** 2026-09-27  
+**Version:** 2026-12-14  
 **Gültig für:** Alle Portfolio-Projekte, besonders für GitHub Public Repos  
 **Microsoft Focus:** M365, Azure, Windows (x86/ARM)

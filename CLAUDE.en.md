@@ -32,10 +32,7 @@ These guidelines apply to all projects, especially public portfolio tools on Git
 
 ### Security standard: canonical source
 
-The full, binding security standard lives in this repository under `standards/security.md`, rather than being duplicated here as a second list that would drift out of sync:
-
-- `standards/security.md`, 12 sections: STRIDE threat modeling, zero trust principles, secure defaults, identity and access (Entra ID, MFA, RBAC/ABAC, Managed Identity), secrets management, personal and third-party information (top priority, since 2026-07-11), input validation and sanitization, encryption, secure error handling, dependency governance and SBOM (CycloneDX), audit logging, release gate
-- `templates/security-checklist.md`, the checklist to work through per release, including sign-off (reviewer, date, version)
+`standards/security.md` is binding, and `templates/security-checklist.md` is the checklist per release. Deliberately not duplicated here, to avoid drift.
 
 Before every release: copy `templates/security-checklist.md` and work through it, rather than reconstructing it from memory.
 
@@ -75,25 +72,9 @@ Step-by-step process, versioning discipline (every merged change is versioned, t
 
 ## 5. CODE QUALITY & ARCHITECTURE
 
-### DRY, KISS, YAGNI
-- **DRY (Don't Repeat Yourself):** 3x copy = abstract, 2x = consider, 1x = ok
-- **KISS (Keep It Simple, Stupid):** simplicity > cleverness
-- **YAGNI (You Aren't Gonna Need It):** no features for a hypothetical future
-
-### Naming conventions
-- **Functions:** verb + noun (`getUserById`, `validateEmail`, `processPayment`)
-- **Variables:** clear intent (not `x`, `temp`, `data`)
-- **Constants:** UPPER_SNAKE_CASE (`MAX_RETRIES`, `DB_TIMEOUT`)
-- **Classes:** PascalCase (`UserService`, `AuthController`)
-
 ### Function/method size
 - **Guideline ~20 lines** per function (ideally <10); longer is fine where splitting would tear the logic apart
 - Split classes or modules beyond ~300 lines
-
-### Comments
-- **Only WHY, not WHAT**: `x++` is clear, but explain why it matters here
-- No self-evident comments (`// increment x`)
-- Inline docs for tricky logic
 
 ---
 
@@ -168,6 +149,6 @@ Before publishing a tool on GitHub: the full checklist (core features, security,
 
 ---
 
-**Version:** 2026-09-27
+**Version:** 2026-12-14
 **Applies to:** All portfolio projects, especially GitHub public repos
 **Microsoft focus:** M365, Azure, Windows (x86/ARM)

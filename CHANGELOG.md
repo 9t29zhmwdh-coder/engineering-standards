@@ -3,6 +3,12 @@
 All notable changes to engineering-standards will be documented here.
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [0.18.1] - 2026-12-14
+
+### Changed
+
+- `CLAUDE.md` and `CLAUDE.en.md` are shorter, because both load in every session. Removed from section 5: DRY/KISS/YAGNI, naming conventions and comment rules, which are general practice a coding model follows without being told. The function and module size guideline stays. Section 2 now names `standards/security.md` and `templates/security-checklist.md` in one sentence instead of repeating their contents.
+
 ## [0.18.0] - 2026-09-27
 
 ### Added
